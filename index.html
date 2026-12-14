@@ -1,0 +1,1840 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SWEM Ultimate Edition</title>
+
+<meta name="description" content="SWEM Ultimate Edition is an independent, private and non-commercial Minecraft Java Edition equestrian launcher project.">
+
+<meta name="theme-color" content="#17130F">
+
+<style>
+
+:root {
+    --background: #17130F;
+    --surface: #211B15;
+    --card: #29221A;
+    --gold: #D5B47A;
+    --gold-dark: #B88A49;
+    --gold-light: #E8D4AF;
+    --text: #F1E9DD;
+    --muted: #B5A99A;
+    --border: #493B29;
+    --success: #83BC91;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.7;
+}
+
+a {
+    color: var(--gold);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--gold-light);
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 5px;
+}
+
+.container {
+    width: min(1180px, 90%);
+    margin: auto;
+}
+
+/* NAVIGATION */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(23, 19, 15, 0.97);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(15px);
+}
+
+.navigation {
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.brand-symbol {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--gold-dark);
+    border-radius: 12px;
+    background: var(--card);
+    color: var(--gold);
+    font-size: 30px;
+}
+
+.brand-name {
+    color: var(--gold-light);
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    line-height: 1.3;
+}
+
+.brand-subtitle {
+    color: var(--gold-dark);
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+nav a {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.languages {
+    display: flex;
+    gap: 5px;
+}
+
+.language-button {
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--muted);
+}
+
+.language-button.active {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--background);
+    font-weight: bold;
+}
+
+/* HERO */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    min-height: 650px;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    background:
+        radial-gradient(
+            ellipse at 50% 20%,
+            #493521 0%,
+            transparent 65%
+        ),
+        linear-gradient(
+            180deg,
+            #211B15,
+            #17130F
+        );
+    border-bottom: 1px solid var(--border);
+}
+
+.hero-content {
+    padding: 85px 0;
+}
+
+.hero-emblem {
+    font-size: 90px;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 30px;
+    text-shadow: 0 0 45px #B88A4955;
+}
+
+.eyebrow {
+    color: var(--gold-dark);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    margin: 18px 0 0;
+    font-family: Georgia, serif;
+    font-size: clamp(75px, 12vw, 145px);
+    line-height: 1;
+    letter-spacing: 8px;
+    color: var(--gold-light);
+    text-shadow: 0 8px 40px #0006;
+}
+
+.hero h2 {
+    margin: 18px 0 30px;
+    color: var(--gold);
+    font-size: clamp(16px, 4vw, 30px);
+    letter-spacing: 9px;
+    font-weight: 400;
+}
+
+.hero p {
+    max-width: 720px;
+    margin: 0 auto 30px;
+    color: var(--muted);
+    font-size: 18px;
+}
+
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.button {
+    display: inline-block;
+    padding: 13px 25px;
+    border-radius: 8px;
+    border: 1px solid var(--gold-dark);
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.button-primary {
+    background: var(--gold);
+    color: var(--background);
+}
+
+.button-primary:hover {
+    background: var(--gold-light);
+    color: var(--background);
+}
+
+.button-secondary {
+    background: transparent;
+    color: var(--gold);
+}
+
+.button-secondary:hover {
+    background: var(--card);
+}
+
+.project-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 35px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--success);
+    box-shadow: 0 0 12px #83BC9166;
+}
+
+/* STATISTICS */
+
+.statistics {
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+}
+
+.statistics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.statistic {
+    padding: 30px 15px;
+    text-align: center;
+    border-right: 1px solid var(--border);
+}
+
+.statistic:last-child {
+    border-right: none;
+}
+
+.statistic strong {
+    display: block;
+    font-size: 29px;
+    color: var(--gold-light);
+}
+
+.statistic span {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* SECTIONS */
+
+section {
+    padding: 85px 0;
+}
+
+.section-alternate {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 750px;
+    margin: 0 auto 45px;
+}
+
+.section-heading h2 {
+    color: var(--gold-light);
+    font-family: Georgia, serif;
+    font-size: clamp(30px, 5vw, 44px);
+    margin: 12px 0;
+    line-height: 1.3;
+}
+
+.section-heading p {
+    color: var(--muted);
+    margin: 0;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.card {
+    padding: 30px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    transition: border-color 0.2s,
+                transform 0.2s;
+}
+
+.card:hover {
+    border-color: var(--gold-dark);
+    transform: translateY(-3px);
+}
+
+.card-icon {
+    width: 54px;
+    height: 54px;
+    display: grid;
+    place-items: center;
+    background: #B88A491A;
+    border: 1px solid #B88A4944;
+    border-radius: 12px;
+    color: var(--gold);
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    color: var(--gold-light);
+    margin: 0 0 12px;
+    font-size: 21px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 15px;
+    margin: 0;
+}
+
+.feature-list {
+    list-style: none;
+    padding: 0;
+    margin: 22px 0 0;
+}
+
+.feature-list li {
+    position: relative;
+    padding: 7px 0 7px 24px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.feature-list li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--success);
+    font-weight: bold;
+}
+
+.about-panel {
+    max-width: 900px;
+    margin: auto;
+    padding: 35px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.about-panel p {
+    color: var(--muted);
+    margin: 0 0 18px;
+}
+
+.about-panel p:last-child {
+    margin-bottom: 0;
+}
+
+/* PERFORMANCE */
+
+.performance {
+    max-width: 850px;
+    margin: auto;
+    padding: 35px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.performance-title {
+    color: var(--gold-light);
+    font-size: 22px;
+    margin: 0 0 30px;
+}
+
+.bar-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    color: var(--muted);
+    margin: 20px 0 10px;
+}
+
+.bar-track {
+    height: 18px;
+    background: var(--background);
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.bar-old {
+    height: 100%;
+    width: 100%;
+    background: var(--gold-dark);
+}
+
+.bar-new {
+    height: 100%;
+    width: 28.57%;
+    background: var(--success);
+}
+
+.performance-result {
+    margin-top: 35px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    text-align: center;
+    gap: 15px;
+}
+
+.performance-result strong {
+    display: block;
+    color: var(--success);
+    font-size: 32px;
+}
+
+.performance-result span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.performance-note {
+    margin: 25px 0 0;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* ROADMAP */
+
+.roadmap {
+    max-width: 850px;
+    margin: auto;
+}
+
+.roadmap-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 23px;
+    margin-bottom: 12px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.roadmap-icon {
+    width: 35px;
+    height: 35px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    color: var(--muted);
+}
+
+.roadmap-item.done .roadmap-icon {
+    color: var(--success);
+    border-color: var(--success);
+    background: #83BC9111;
+}
+
+.roadmap-item.current {
+    border-color: var(--gold-dark);
+}
+
+.roadmap-item.current .roadmap-icon {
+    color: var(--gold);
+    border-color: var(--gold-dark);
+}
+
+.roadmap-item h3 {
+    margin: 0;
+    color: var(--gold-light);
+    font-size: 17px;
+}
+
+.roadmap-item p {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* PRIVACY */
+
+.privacy-panel {
+    max-width: 900px;
+    margin: auto;
+    padding: 35px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--card);
+}
+
+.privacy-panel h3 {
+    color: var(--gold-light);
+    font-size: 20px;
+    margin: 30px 0 10px;
+}
+
+.privacy-panel h3:first-child {
+    margin-top: 0;
+}
+
+.privacy-panel p {
+    color: var(--muted);
+    margin: 0 0 15px;
+}
+
+.privacy-panel a {
+    overflow-wrap: anywhere;
+}
+
+/* FOOTER */
+
+footer {
+    background: #100D0A;
+    border-top: 1px solid var(--border);
+    padding: 45px 0;
+    text-align: center;
+}
+
+footer .footer-title {
+    color: var(--gold-light);
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+footer p {
+    color: var(--muted);
+    font-size: 13px;
+    max-width: 850px;
+    margin: 15px auto;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-size: 13px;
+    margin: 25px 0;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+
+    .navigation {
+        flex-wrap: wrap;
+        padding: 15px 0;
+    }
+
+    nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .statistics-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .statistic {
+        border-bottom: 1px solid var(--border);
+    }
+
+    .statistic:nth-child(2) {
+        border-right: none;
+    }
+
+    .hero {
+        min-height: 550px;
+    }
+
+    section {
+        padding: 60px 0;
+    }
+}
+
+@media (max-width: 500px) {
+
+    html {
+        scroll-padding-top: 150px;
+    }
+
+    .hero h1 {
+        font-size: 65px;
+        letter-spacing: 4px;
+    }
+
+    .hero h2 {
+        font-size: 16px;
+        letter-spacing: 5px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .performance-result {
+        grid-template-columns: 1fr;
+    }
+
+    .brand-symbol {
+        width: 38px;
+        height: 38px;
+        font-size: 24px;
+    }
+
+    .brand-name {
+        font-size: 16px;
+    }
+
+    .brand-subtitle {
+        font-size: 8px;
+    }
+
+    .card,
+    .privacy-panel,
+    .about-panel,
+    .performance {
+        padding: 23px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        transition: none !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header>
+    <div class="container navigation">
+
+        <a href="#home" class="brand">
+
+            <div class="brand-symbol" aria-hidden="true">
+                ♞
+            </div>
+
+            <div>
+                <div class="brand-name">SWEM</div>
+                <div class="brand-subtitle">
+                    ULTIMATE EDITION
+                </div>
+            </div>
+
+        </a>
+
+        <nav>
+            <a href="#home" data-i18n="navHome">Home</a>
+            <a href="#about" data-i18n="navAbout">About</a>
+            <a href="#software" data-i18n="navSoftware">Software</a>
+            <a href="#roadmap" data-i18n="navRoadmap">Roadmap</a>
+            <a href="#privacy" data-i18n="navPrivacy">Privacy</a>
+        </nav>
+
+        <div class="languages">
+
+            <button
+                type="button"
+                id="enButton"
+                class="language-button active"
+                aria-pressed="true"
+                onclick="setLanguage('en')">
+                EN
+            </button>
+
+            <button
+                type="button"
+                id="frButton"
+                class="language-button"
+                aria-pressed="false"
+                onclick="setLanguage('fr')">
+                FR
+            </button>
+
+        </div>
+
+    </div>
+</header>
+
+<!-- HERO -->
+
+<main>
+
+<section class="hero" id="home">
+
+    <div class="container hero-content">
+
+        <div class="hero-emblem" aria-hidden="true">♞</div>
+
+        <div class="eyebrow" data-i18n="heroEyebrow">
+            A private equestrian adventure
+        </div>
+
+        <h1>SWEM</h1>
+        <h2>ULTIMATE EDITION</h2>
+
+        <p data-i18n="heroDescription">
+            A private Minecraft Java Edition equestrian
+            experience powered by a dedicated launcher,
+            server manager and modpack distribution system.
+        </p>
+
+        <div class="hero-actions">
+
+            <a href="#software"
+               class="button button-primary"
+               data-i18n="discover">
+                Discover the project
+            </a>
+
+            <a href="#roadmap"
+               class="button button-secondary"
+               data-i18n="viewRoadmap">
+                Development roadmap
+            </a>
+
+        </div>
+
+        <div class="project-status">
+            <span class="status-dot"></span>
+            <span data-i18n="activeDevelopment">
+                Active development — Private project
+            </span>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- TECHNICAL INFORMATION -->
+
+<div class="statistics">
+
+    <div class="container statistics-grid">
+
+        <div class="statistic">
+            <strong>1.21.1</strong>
+            <span>Minecraft Java Edition</span>
+        </div>
+
+        <div class="statistic">
+            <strong>21.1.268</strong>
+            <span>NeoForge</span>
+        </div>
+
+        <div class="statistic">
+            <strong>Java 21</strong>
+            <span data-i18n="runtime">64-bit runtime</span>
+        </div>
+
+        <div class="statistic">
+            <strong>.NET 10</strong>
+            <span>C# / WPF</span>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <div class="eyebrow" data-i18n="aboutLabel">
+                Our project
+            </div>
+
+            <h2 data-i18n="aboutTitle">
+                More than a modpack
+            </h2>
+
+            <p data-i18n="aboutSubtitle">
+                An independent software suite designed
+                for a private Minecraft adventure.
+            </p>
+
+        </div>
+
+        <div class="about-panel">
+
+            <p data-i18n="aboutText1">
+                SWEM Ultimate Edition is a personal,
+                non-commercial project developed for two
+                players sharing a private, self-hosted
+                Minecraft Java Edition server.
+            </p>
+
+            <p data-i18n="aboutText2">
+                The project combines an equestrian modpack
+                with custom Windows software for game
+                installation, server administration,
+                maintenance and file distribution.
+            </p>
+
+            <p data-i18n="aboutText3">
+                Each player must use their own legitimate
+                Minecraft account. The project is not
+                designed to bypass authentication,
+                licensing or game ownership requirements.
+            </p>
+
+            <p data-i18n="aboutText4">
+                This website is a public presentation of
+                the private project. The software is not
+                currently offered for public download.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SOFTWARE -->
+
+<section class="section-alternate" id="software">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <div class="eyebrow" data-i18n="softwareLabel">
+                Software ecosystem
+            </div>
+
+            <h2 data-i18n="softwareTitle">
+                Three dedicated components
+            </h2>
+
+            <p data-i18n="softwareSubtitle">
+                A unified environment for installation,
+                administration and distribution.
+            </p>
+
+        </div>
+
+        <div class="grid">
+
+            <article class="card">
+
+                <div class="card-icon" aria-hidden="true">↓</div>
+
+                <h3>SWEM Launcher</h3>
+
+                <p data-i18n="launcherDescription">
+                    A native Windows application designed
+                    to install and maintain the complete
+                    Minecraft environment.
+                </p>
+
+                <ul class="feature-list">
+                    <li data-i18n="launcher1">
+                        Automatic Java installation
+                    </li>
+                    <li data-i18n="launcher2">
+                        Minecraft and NeoForge installation
+                    </li>
+                    <li data-i18n="launcher3">
+                        Parallel downloads
+                    </li>
+                    <li data-i18n="launcher4">
+                        File integrity verification
+                    </li>
+                    <li data-i18n="launcher5">
+                        Automatic repair and recovery
+                    </li>
+                    <li data-i18n="launcher6">
+                        Modpack version management
+                    </li>
+                </ul>
+
+            </article>
+
+            <article class="card">
+
+                <div class="card-icon" aria-hidden="true">⚙</div>
+
+                <h3>SWEM Manager</h3>
+
+                <p data-i18n="managerDescription">
+                    A dedicated administration application
+                    for managing the private Minecraft server.
+                </p>
+
+                <ul class="feature-list">
+                    <li data-i18n="manager1">
+                        Server start and stop
+                    </li>
+                    <li data-i18n="manager2">
+                        Live server console
+                    </li>
+                    <li data-i18n="manager3">
+                        Performance monitoring
+                    </li>
+                    <li data-i18n="manager4">
+                        Player administration
+                    </li>
+                    <li data-i18n="manager5">
+                        Automated backups
+                    </li>
+                    <li data-i18n="manager6">
+                        Backup restoration
+                    </li>
+                </ul>
+
+            </article>
+
+            <article class="card">
+
+                <div class="card-icon" aria-hidden="true">⇄</div>
+
+                <h3>SWEM Distribution</h3>
+
+                <p data-i18n="distributionDescription">
+                    A self-hosted distribution service
+                    responsible for managing modpack releases
+                    and delivering required files.
+                </p>
+
+                <ul class="feature-list">
+                    <li data-i18n="distribution1">
+                        Version publication
+                    </li>
+                    <li data-i18n="distribution2">
+                        SHA-256 integrity verification
+                    </li>
+                    <li data-i18n="distribution3">
+                        Differential file updates
+                    </li>
+                    <li data-i18n="distribution4">
+                        Interrupted download recovery
+                    </li>
+                    <li data-i18n="distribution5">
+                        Release activation and rollback
+                    </li>
+                    <li data-i18n="distribution6">
+                        Local distribution API
+                    </li>
+                </ul>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PERFORMANCE -->
+
+<section id="performance">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <div class="eyebrow" data-i18n="performanceLabel">
+                Download engine V4
+            </div>
+
+            <h2 data-i18n="performanceHeading">
+                Designed for efficiency
+            </h2>
+
+            <p data-i18n="performanceSubtitle">
+                Results from internal functional
+                and performance testing.
+            </p>
+
+        </div>
+
+        <div class="performance">
+
+            <h3 class="performance-title"
+                data-i18n="performanceTitle">
+                Minecraft installation time
+            </h3>
+
+            <div class="bar-label">
+                <span data-i18n="oldVersion">Initial V4</span>
+                <strong>3 min 30 s</strong>
+            </div>
+
+            <div class="bar-track">
+                <div class="bar-old"></div>
+            </div>
+
+            <div class="bar-label">
+                <span data-i18n="newVersion">Optimized V4</span>
+                <strong>60 s</strong>
+            </div>
+
+            <div class="bar-track">
+                <div class="bar-new"></div>
+            </div>
+
+            <div class="performance-result">
+
+                <div>
+                    <strong>3.5×</strong>
+                    <span data-i18n="faster">Faster</span>
+                </div>
+
+                <div>
+                    <strong>16</strong>
+                    <span data-i18n="parallelDownloads">
+                        Concurrent downloads
+                    </span>
+                </div>
+
+                <div>
+                    <strong>48/48</strong>
+                    <span data-i18n="testsPassed">
+                        Reported tests passed
+                    </span>
+                </div>
+
+            </div>
+
+            <p class="performance-note"
+               data-i18n="performanceNote">
+                Internal developer testing. The initial
+                installation time was estimated at 3–4
+                minutes. Actual performance depends on
+                hardware, network and remote servers.
+                These results are not an independent
+                security audit.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ROADMAP -->
+
+<section class="section-alternate" id="roadmap">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <div class="eyebrow" data-i18n="roadmapLabel">
+                Development progress
+            </div>
+
+            <h2 data-i18n="roadmapTitle">
+                Project roadmap
+            </h2>
+
+            <p data-i18n="roadmapSubtitle">
+                Completed components and upcoming milestones.
+            </p>
+
+        </div>
+
+        <div class="roadmap">
+
+            <div class="roadmap-item done">
+
+                <div class="roadmap-icon">✓</div>
+
+                <div>
+                    <h3 data-i18n="roadmap1">
+                        Server management
+                    </h3>
+                    <p data-i18n="roadmap1Text">
+                        Implemented and functionally tested.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="roadmap-item done">
+
+                <div class="roadmap-icon">✓</div>
+
+                <div>
+                    <h3 data-i18n="roadmap2">
+                        Local modpack distribution
+                    </h3>
+                    <p data-i18n="roadmap2Text">
+                        Release publication and local
+                        file distribution implemented.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="roadmap-item done">
+
+                <div class="roadmap-icon">✓</div>
+
+                <div>
+                    <h3 data-i18n="roadmap3">
+                        Download engine V4
+                    </h3>
+                    <p data-i18n="roadmap3Text">
+                        Installation, repair, recovery
+                        and performance optimization tested.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="roadmap-item current">
+
+                <div class="roadmap-icon">→</div>
+
+                <div>
+                    <h3 data-i18n="roadmap4">
+                        Microsoft authentication
+                    </h3>
+                    <p data-i18n="roadmap4Text">
+                        In preparation. Minecraft API
+                        authorization has not yet been granted.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="roadmap-item">
+
+                <div class="roadmap-icon">○</div>
+
+                <div>
+                    <h3 data-i18n="roadmap5">
+                        Minecraft game launching
+                    </h3>
+                    <p data-i18n="planned">Planned.</p>
+                </div>
+
+            </div>
+
+            <div class="roadmap-item">
+
+                <div class="roadmap-icon">○</div>
+
+                <div>
+                    <h3 data-i18n="roadmap6">
+                        Launcher settings
+                    </h3>
+                    <p data-i18n="planned">Planned.</p>
+                </div>
+
+            </div>
+
+            <div class="roadmap-item">
+
+                <div class="roadmap-icon">○</div>
+
+                <div>
+                    <h3 data-i18n="roadmap7">
+                        Secure remote distribution
+                    </h3>
+                    <p data-i18n="planned">Planned.</p>
+                </div>
+
+            </div>
+
+            <div class="roadmap-item">
+
+                <div class="roadmap-icon">○</div>
+
+                <div>
+                    <h3 data-i18n="roadmap8">
+                        Final interface and Windows installer
+                    </h3>
+                    <p data-i18n="planned">Planned.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PRIVACY POLICY -->
+
+<section id="privacy">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <div class="eyebrow" data-i18n="privacyLabel">
+                Transparency
+            </div>
+
+            <h2 data-i18n="privacyTitle">
+                Privacy policy
+            </h2>
+
+            <p data-i18n="privacySubtitle">
+                Website privacy and planned application
+                authentication practices.
+            </p>
+
+        </div>
+
+        <div class="privacy-panel">
+
+            <h3 data-i18n="privacyH1">
+                1. Project scope
+            </h3>
+
+            <p data-i18n="privacyP1">
+                SWEM Ultimate Edition is a private,
+                non-commercial project. This website
+                provides information about the project
+                and does not provide account registration
+                or public software downloads.
+            </p>
+
+            <h3 data-i18n="privacyH2">
+                2. Website data
+            </h3>
+
+            <p data-i18n="privacyP2">
+                This website does not implement advertising,
+                analytics, tracking scripts, contact forms
+                or authentication. The language selector
+                operates locally in the current page.
+                GitHub Pages may process technical
+                information, including IP addresses,
+                as part of its hosting service.
+            </p>
+
+            <p>
+                <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   data-i18n="githubPrivacy">
+                    GitHub General Privacy Statement
+                </a>
+            </p>
+
+            <h3 data-i18n="privacyH3">
+                3. Planned Microsoft authentication
+            </h3>
+
+            <p data-i18n="privacyP3">
+                Microsoft authentication is not yet
+                implemented. The planned launcher will
+                use Microsoft's official sign-in flow
+                with OAuth 2.0 and PKCE. The launcher
+                will not directly request or collect
+                Microsoft account passwords.
+            </p>
+
+            <h3 data-i18n="privacyH4">
+                4. Planned account data processing
+            </h3>
+
+            <p data-i18n="privacyP4">
+                The planned authentication module will
+                process only the account information
+                required for game access, including
+                authentication tokens, Minecraft profile
+                name, UUID and game entitlement information.
+                These data will be used to authenticate
+                the player and launch Minecraft.
+            </p>
+
+            <h3 data-i18n="privacyH5">
+                5. Planned local session storage
+            </h3>
+
+            <p data-i18n="privacyP5">
+                Authentication tokens are intended to
+                be stored locally on the player's Windows
+                computer using Windows data protection
+                mechanisms. They will not be sent to
+                the project's modpack distribution server.
+                Signing out is intended to remove the
+                locally stored session.
+            </p>
+
+            <h3 data-i18n="privacyH6">
+                6. Private server operation
+            </h3>
+
+            <p data-i18n="privacyP6">
+                The private Minecraft server and its
+                management tools process operational
+                information such as player identifiers,
+                connection logs and server activity.
+                The distribution service processes
+                file requests required to deliver
+                the modpack.
+            </p>
+
+            <h3 data-i18n="privacyH7">
+                7. Third-party services
+            </h3>
+
+            <p data-i18n="privacyP7">
+                Microsoft, Xbox, Minecraft and GitHub
+                operate their own services under their
+                respective terms and privacy policies.
+            </p>
+
+            <p>
+                <a href="https://privacy.microsoft.com/en-us/privacystatement"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   data-i18n="microsoftPrivacy">
+                    Microsoft Privacy Statement
+                </a>
+            </p>
+
+            <h3 data-i18n="privacyH8">
+                8. Contact and privacy requests
+            </h3>
+
+            <p data-i18n="privacyP8">
+                Project-related questions may be directed
+                to the developer through the associated
+                GitHub project. Private account or
+                authentication information must never
+                be posted publicly.
+            </p>
+
+            <p>
+                <a href="https://github.com/SWEM-Ultimate-Edition/swem-ultimate-edition.github.io"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    SWEM Ultimate Edition — GitHub
+                </a>
+            </p>
+
+            <h3 data-i18n="privacyH9">
+                9. Policy updates
+            </h3>
+
+            <p data-i18n="privacyP9">
+                This policy describes the current website
+                and the intended authentication design.
+                It will be updated before the authentication
+                module is made available for use.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="container">
+
+        <div class="footer-title">
+            SWEM — ULTIMATE EDITION
+        </div>
+
+        <p data-i18n="footerDescription">
+            Independent, private and non-commercial
+            Minecraft Java Edition project.
+        </p>
+
+        <div class="footer-links">
+
+            <a href="#privacy" data-i18n="navPrivacy">
+                Privacy
+            </a>
+
+            <a href="#roadmap" data-i18n="navRoadmap">
+                Roadmap
+            </a>
+
+            <a href="https://github.com/SWEM-Ultimate-Edition"
+               target="_blank"
+               rel="noopener noreferrer">
+                GitHub
+            </a>
+
+            <a href="https://www.minecraft.net/en-us/eula"
+               target="_blank"
+               rel="noopener noreferrer">
+                Minecraft EULA
+            </a>
+
+            <a href="https://www.minecraft.net/en-us/usage-guidelines"
+               target="_blank"
+               rel="noopener noreferrer">
+                Usage Guidelines
+            </a>
+
+        </div>
+
+        <p data-i18n="disclaimer">
+            NOT AN OFFICIAL MINECRAFT PRODUCT.
+            NOT APPROVED BY OR ASSOCIATED WITH MOJANG
+            OR MICROSOFT. Minecraft and associated
+            trademarks belong to their respective owners.
+            This independent project is not presented
+            as an official release of any included mod.
+        </p>
+
+        <p>SWEM Ultimate Edition — 2026</p>
+
+    </div>
+
+</footer>
+
+<script>
+
+const french = {
+
+    navHome: "Accueil",
+    navAbout: "À propos",
+    navSoftware: "Logiciels",
+    navRoadmap: "Feuille de route",
+    navPrivacy: "Confidentialité",
+
+    heroEyebrow:
+        "Une aventure équestre privée",
+
+    heroDescription:
+        "Une expérience équestre privée sur Minecraft Java Edition, accompagnée d'un Launcher, d'un gestionnaire de serveur et d'un système de distribution dédiés.",
+
+    discover:
+        "Découvrir le projet",
+
+    viewRoadmap:
+        "Feuille de route",
+
+    activeDevelopment:
+        "Développement actif — Projet privé",
+
+    runtime:
+        "Environnement 64 bits",
+
+    aboutLabel:
+        "Notre projet",
+
+    aboutTitle:
+        "Bien plus qu'un modpack",
+
+    aboutSubtitle:
+        "Une suite logicielle indépendante conçue pour une aventure Minecraft privée.",
+
+    aboutText1:
+        "SWEM Ultimate Edition est un projet personnel et non commercial développé pour deux joueurs partageant un serveur Minecraft Java Edition privé et auto-hébergé.",
+
+    aboutText2:
+        "Le projet associe un modpack équestre à des logiciels Windows personnalisés pour l'installation du jeu, l'administration du serveur, la maintenance et la distribution des fichiers.",
+
+    aboutText3:
+        "Chaque joueur doit utiliser son propre compte Minecraft légitime. Le projet n'est pas conçu pour contourner l'authentification, les licences ou les exigences de possession du jeu.",
+
+    aboutText4:
+        "Ce site présente publiquement notre projet privé. Les logiciels ne sont actuellement pas proposés au téléchargement public.",
+
+    softwareLabel:
+        "Écosystème logiciel",
+
+    softwareTitle:
+        "Trois composants dédiés",
+
+    softwareSubtitle:
+        "Un environnement unifié pour l'installation, l'administration et la distribution.",
+
+    launcherDescription:
+        "Une application Windows native conçue pour installer et maintenir l'environnement Minecraft complet.",
+
+    launcher1:
+        "Installation automatique de Java",
+
+    launcher2:
+        "Installation de Minecraft et NeoForge",
+
+    launcher3:
+        "Téléchargements parallèles",
+
+    launcher4:
+        "Vérification de l'intégrité des fichiers",
+
+    launcher5:
+        "Réparation et reprise automatiques",
+
+    launcher6:
+        "Gestion des versions du modpack",
+
+    managerDescription:
+        "Une application d'administration dédiée à la gestion du serveur Minecraft privé.",
+
+    manager1:
+        "Démarrage et arrêt du serveur",
+
+    manager2:
+        "Console du serveur en direct",
+
+    manager3:
+        "Surveillance des performances",
+
+    manager4:
+        "Administration des joueurs",
+
+    manager5:
+        "Sauvegardes automatiques",
+
+    manager6:
+        "Restauration des sauvegardes",
+
+    distributionDescription:
+        "Un service de distribution auto-hébergé chargé de gérer les versions du modpack et de transmettre les fichiers nécessaires.",
+
+    distribution1:
+        "Publication des versions",
+
+    distribution2:
+        "Vérification d'intégrité SHA-256",
+
+    distribution3:
+        "Mises à jour différentielles",
+
+    distribution4:
+        "Reprise des téléchargements interrompus",
+
+    distribution5:
+        "Activation et retour aux anciennes versions",
+
+    distribution6:
+        "API de distribution locale",
+
+    performanceLabel:
+        "Moteur de téléchargement V4",
+
+    performanceHeading:
+        "Conçu pour être efficace",
+
+    performanceSubtitle:
+        "Résultats des tests fonctionnels et de performances internes.",
+
+    performanceTitle:
+        "Temps d'installation de Minecraft",
+
+    oldVersion:
+        "V4 initiale",
+
+    newVersion:
+        "V4 optimisée",
+
+    faster:
+        "Plus rapide",
+
+    parallelDownloads:
+        "Téléchargements simultanés",
+
+    testsPassed:
+        "Tests déclarés réussis",
+
+    performanceNote:
+        "Tests internes réalisés par le développeur. Le temps initial était estimé entre 3 et 4 minutes. Les performances dépendent du matériel, de la connexion et des serveurs distants. Ces résultats ne constituent pas un audit de sécurité indépendant.",
+
+    roadmapLabel:
+        "Progression du développement",
+
+    roadmapTitle:
+        "Feuille de route du projet",
+
+    roadmapSubtitle:
+        "Composants terminés et prochaines étapes.",
+
+    roadmap1:
+        "Gestion du serveur",
+
+    roadmap1Text:
+        "Développée et testée fonctionnellement.",
+
+    roadmap2:
+        "Distribution locale du modpack",
+
+    roadmap2Text:
+        "Publication des versions et distribution locale implémentées.",
+
+    roadmap3:
+        "Moteur de téléchargement V4",
+
+    roadmap3Text:
+        "Installation, réparation, reprise et optimisation des performances testées.",
+
+    roadmap4:
+        "Authentification Microsoft",
+
+    roadmap4Text:
+        "En préparation. L'autorisation d'accès aux API Minecraft n'a pas encore été accordée.",
+
+    roadmap5:
+        "Lancement de Minecraft",
+
+    roadmap6:
+        "Paramètres du Launcher",
+
+    roadmap7:
+        "Distribution distante sécurisée",
+
+    roadmap8:
+        "Interface définitive et installateur Windows",
+
+    planned:
+        "Planifié.",
+
+    privacyLabel:
+        "Transparence",
+
+    privacyTitle:
+        "Politique de confidentialité",
+
+    privacySubtitle:
+        "Confidentialité du site et fonctionnement prévu de l'authentification.",
+
+    privacyH1:
+        "1. Périmètre du projet",
+
+    privacyP1:
+        "SWEM Ultimate Edition est un projet privé et non commercial. Ce site présente le projet et ne propose ni inscription de comptes ni téléchargement public des logiciels.",
+
+    privacyH2:
+        "2. Données du site Internet",
+
+    privacyP2:
+        "Ce site n'intègre aucune publicité, analyse d'audience, script de suivi, formulaire de contact ou authentification. Le sélecteur de langue fonctionne localement dans la page. GitHub Pages peut traiter des informations techniques, notamment les adresses IP, dans le cadre de son service d'hébergement.",
+
+    githubPrivacy:
+        "Politique de confidentialité de GitHub",
+
+    privacyH3:
+        "3. Authentification Microsoft prévue",
+
+    privacyP3:
+        "L'authentification Microsoft n'est pas encore implémentée. Le Launcher utilisera le système de connexion officiel de Microsoft avec OAuth 2.0 et PKCE. Il ne demandera ni ne collectera directement les mots de passe Microsoft.",
+
+    privacyH4:
+        "4. Traitement prévu des données de compte",
+
+    privacyP4:
+        "Le module d'authentification traitera uniquement les informations nécessaires à l'accès au jeu, notamment les jetons d'authentification, le pseudo Minecraft, l'UUID et les informations relatives aux droits d'accès au jeu. Ces données serviront à authentifier le joueur et à lancer Minecraft.",
+
+    privacyH5:
+        "5. Stockage local prévu des sessions",
+
+    privacyP5:
+        "Les jetons d'authentification seront destinés à être stockés localement sur l'ordinateur Windows du joueur avec les mécanismes de protection des données de Windows. Ils ne seront pas transmis au serveur de distribution du modpack. La déconnexion devra supprimer la session enregistrée localement.",
+
+    privacyH6:
+        "6. Fonctionnement du serveur privé",
+
+    privacyP6:
+        "Le serveur Minecraft privé et ses outils de gestion traitent des informations opérationnelles telles que les identifiants des joueurs, les journaux de connexion et l'activité du serveur. Le service de distribution traite les requêtes de fichiers nécessaires à la transmission du modpack.",
+
+    privacyH7:
+        "7. Services tiers",
+
+    privacyP7:
+        "Microsoft, Xbox, Minecraft et GitHub exploitent leurs propres services conformément à leurs conditions d'utilisation et politiques de confidentialité respectives.",
+
+    microsoftPrivacy:
+        "Déclaration de confidentialité de Microsoft",
+
+    privacyH8:
+        "8. Contact et demandes de confidentialité",
+
+    privacyP8:
+        "Les questions relatives au projet peuvent être adressées au développeur via le projet GitHub associé. Les informations privées relatives aux comptes ou à l'authentification ne doivent jamais être publiées.",
+
+    privacyH9:
+        "9. Mise à jour de la politique",
+
+    privacyP9:
+        "Cette politique décrit le site actuel et le fonctionnement prévu de l'authentification. Elle sera mise à jour avant la mise à disposition du module d'authentification.",
+
+    footerDescription:
+        "Projet Minecraft Java Edition indépendant, privé et non commercial.",
+
+    disclaimer:
+        "CECI N'EST PAS UN PRODUIT MINECRAFT OFFICIEL. NON APPROUVÉ PAR MOJANG OU MICROSOFT ET SANS AFFILIATION AVEC CES SOCIÉTÉS. Minecraft et les marques associées appartiennent à leurs propriétaires respectifs. Ce projet indépendant n'est pas présenté comme une version officielle des mods inclus."
+
+};
+
+const english = {};
+
+document.querySelectorAll("[data-i18n]").forEach(element => {
+
+    const key = element.dataset.i18n;
+
+    english[key] = element.textContent
+        .trim()
+        .replace(/\s+/g, " ");
+
+});
+
+function setLanguage(language) {
+
+    const selected = language === "fr" ? "fr" : "en";
+
+    const translations =
+        selected === "fr" ? french : english;
+
+    document.documentElement.lang = selected;
+
+    document.querySelectorAll("[data-i18n]")
+        .forEach(element => {
+
+            const key = element.dataset.i18n;
+
+            if (translations[key]) {
+                element.textContent = translations[key];
+            }
+
+        });
+
+    const enButton = document.getElementById("enButton");
+    const frButton = document.getElementById("frButton");
+
+    enButton.classList.toggle(
+        "active", selected === "en"
+    );
+
+    frButton.classList.toggle(
+        "active", selected === "fr"
+    );
+
+    enButton.setAttribute(
+        "aria-pressed",
+        String(selected === "en")
+    );
+
+    frButton.setAttribute(
+        "aria-pressed",
+        String(selected === "fr")
+    );
+}
+
+// English is the default language so that
+// international reviewers can read the website.
+
+setLanguage("en");
+
+</script>
+
+</body>
+</html>
